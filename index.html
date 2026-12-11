@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ফুঁ — ভার্চুয়াল ধোঁয়া</title>
+<meta name="claude:search" content="A Bengali virtual smoke toy: blow into the microphone or hold a button to light a drawn cigarette and make smoke. Pick a made-up pack and a lighter, shake to flip the lighter open. Dark night theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <div>
+      <h1>ফুঁ <span>ভার্চুয়াল ধোঁয়া</span></h1>
+      <p id="greet">চোখ ভালো না হওয়া পর্যন্ত, এটাই চলুক 🌙</p>
+    </div>
+    <button id="soundBtn" class="icon" aria-pressed="true" aria-label="শব্দ চালু বা বন্ধ">🔊</button>
+  </header>
+
+  <section class="stage">
+    <canvas id="scene" aria-label="সিগারেট, লাইটার আর ধোঁয়া"></canvas>
+    <p id="status" role="status">মাইক চালু করো, তারপর ফুঁ দাও</p>
+    <button id="newBtn" class="pill" hidden>নতুন একটা নাও</button>
+  </section>
+
+  <section class="panel">
+    <div class="actions">
+      <button id="micBtn" class="primary">🎤 মাইক চালু করো</button>
+      <button id="holdBtn" class="secondary">চেপে ধরে ফুঁ</button>
+      <button id="lighterBtn" class="secondary">লাইটার খোলো</button>
+    </div>
+
+    <div class="meter" aria-hidden="true"><i id="level"></i></div>
+    <label class="sense">মাইকের সংবেদনশীলতা
+      <input id="sense" type="range" min="0" max="100" value="60">
+    </label>
+
+    <h2>প্যাক</h2>
+    <div id="packs" class="row"></div>
+
+    <h2>লাইটার</h2>
+    <div id="lighters" class="row"></div>
+
+    <label class="name">তার নাম
+      <input id="nameInput" type="text" maxlength="16" placeholder="বেস্টির নাম লেখো">
+    </label>
+
+    <footer>
+      <span id="count">আসল সিগারেট ছাড়াই: ০টা</span>
+      <small>১৮+ · সব ব্র্যান্ড কাল্পনিক · ধোঁয়াটাও নকল</small>
+    </footer>
+  </section>
+</main>
+<script src="js/detector.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
